@@ -1,0 +1,64 @@
+﻿<accessibility:AccessibleUserControl x:Class="Microsoft.InformationProtection.App.UI.Viewes.ErrorView"
+									 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+									 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+									 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+									 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+									 xmlns:viewModels="clr-namespace:Microsoft.InformationProtection.App.UI.ViewModels"
+									 xmlns:ui="clr-namespace:Microsoft.InformationProtection.UI;assembly=MSIP.UI"
+									 xmlns:accessibility="clr-namespace:Microsoft.InformationProtection.WPF.Lib.Accessibility;assembly=MSIP.WPF"
+									 mc:Ignorable="d"
+									 d:DataContext="{d:DesignInstance Type=viewModels:ErrorViewModel}"
+									 d:DesignHeight="300" d:DesignWidth="300" x:ClassModifier="internal"
+									 OnLoadNarratorText="{Binding ErrorMessage}"
+									 Style="{DynamicResource AccessibleUserControlStyle}">
+
+	<UserControl.Resources>
+		<ResourceDictionary
+			Source="pack://application:,,,/MSIP.WPF;component/Windows/Resources/WindowResourceDictionary.xaml" />
+	</UserControl.Resources>
+
+	<StackPanel>
+		<TextBlock x:Name="Error"
+				   Text="{x:Static ui:Strings.Error}"
+				   Style="{StaticResource BaseTextStyle}"
+				   FontSize="{Binding Source={x:Static SystemFonts.MessageFontSize}, Converter={StaticResource HeadingFontSizeConverter}, ConverterParameter=1.5}"
+				   Foreground="Black" />
+
+        <TextBlock x:Name="ActionSkippedCountText"
+				   Text="{Binding ErrorMessage}"
+				   Style="{StaticResource BaseTextStyle}"
+				   FontSize="{Binding Source={x:Static SystemFonts.MessageFontSize}, Converter={StaticResource HeadingFontSizeConverter}, ConverterParameter=1.1}"
+				   Foreground="Black"
+				   Margin="0,20,0,0" />
+
+        <TextBlock x:Name="ExceptionMessageText"
+				   Text="{Binding ExceptionMessage}"
+				   Style="{StaticResource BaseTextStyle}"
+				   FontSize="{Binding Source={x:Static SystemFonts.MessageFontSize}, Converter={StaticResource HeadingFontSizeConverter}, ConverterParameter=1.1}"
+				   Foreground="Black"
+				   Margin="0,20,0,0" 
+                   TextWrapping="Wrap"/>
+
+        <TextBox Visibility="{Binding SessionId, Converter={StaticResource NotNullToVisibilityConverter}}"
+                 Style="{StaticResource ThemedTextBoxStyle}"
+                 Background="Transparent"
+                 BorderThickness="0"
+                 Text="{Binding SessionId, Mode=OneTime}"
+                 IsReadOnly="True"
+                 Margin="0,20,0,0"
+                 TextWrapping="Wrap" />
+
+
+        <TextBlock x:Name="Link"
+				   Margin="0,20,0,0"
+				   TextWrapping="Wrap"
+				   Visibility="{Binding HyperlinkVisibility}">
+			<Run Text="{x:Static ui:Strings.DownloadLink}" FontSize="{Binding Source={x:Static SystemFonts.MessageFontSize}, Converter={StaticResource HeadingFontSizeConverter}, ConverterParameter=1.1}" Foreground="Black" />
+			<Hyperlink NavigateUri="{Binding Link, Mode=OneWay}" RequestNavigate="Hyperlink_OnRequestNavigate" FontSize="{Binding Source={x:Static SystemFonts.MessageFontSize}, Converter={StaticResource HeadingFontSizeConverter}, ConverterParameter=1.1}"
+					   IsEnabled="{Binding HyperlinkEnabled}">
+				<Run Text="{Binding Link, Mode=OneWay}" FontSize="{Binding Source={x:Static SystemFonts.MessageFontSize}, Converter={StaticResource HeadingFontSizeConverter}, ConverterParameter=1.1}" />
+			</Hyperlink>
+		</TextBlock>
+	</StackPanel>
+
+</accessibility:AccessibleUserControl>

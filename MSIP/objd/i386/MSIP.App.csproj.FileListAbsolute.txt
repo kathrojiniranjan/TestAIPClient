@@ -1,0 +1,2 @@
+C:\Users\v-bmacom\source\repos\CEIP-CLP\src\RightClick\MSIP.App\objd\i386\MSIP.App.csproj.AssemblyReference.cache
+C:\Users\v-bmacom\source\repos\CEIP-CLP\src\RightClick\MSIP.App\objd\i386\MSIP.App_MarkupCompile.cache

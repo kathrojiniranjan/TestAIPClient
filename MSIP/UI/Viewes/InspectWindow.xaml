@@ -1,0 +1,93 @@
+﻿<windows1:BaseWindow x:Class="Microsoft.InformationProtection.App.UI.Viewes.InspectWindow"
+					 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+					 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+					 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+					 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+					 xmlns:views1="clr-namespace:Microsoft.InformationProtection.WPF.Windows.Views;assembly=MSIP.WPF"
+					 xmlns:viewModels1="clr-namespace:Microsoft.InformationProtection.UI.Windows.ViewModels;assembly=MSIP.UI"
+					 xmlns:viewModels2="clr-namespace:Microsoft.InformationProtection.App.UI.ViewModels"
+					 xmlns:windows="clr-namespace:Microsoft.InformationProtection.WPF.Windows;assembly=MSIP.WPF"
+					 xmlns:windows1="clr-namespace:Microsoft.InformationProtection.WPF.Windows;assembly=MSIP.WPF"
+					 xmlns:views="clr-namespace:Microsoft.InformationProtection.WPF.Windows.Views;assembly=MSIP.WPF"
+					 mc:Ignorable="d"
+					 d:DataContext="{d:DesignInstance Type=viewModels2:InspectViewModel}"
+					 x:ClassModifier="internal"
+					 Loaded="OnLoaded"
+					 ContentRendered="OnContentRendered"
+					 Style="{DynamicResource AppWindowStyle}"
+					 ContentBackground="{Binding RelativeSource={RelativeSource Self}, Path=Background}"
+					 WindowStartupLocation="CenterScreen"
+					 ShowInTaskbar="True"
+					 ResizeMode="CanResize"
+					 MinWidth="715"
+					 MinHeight="624"
+					 Width="835"
+					 Height="624"
+					 SizeToContent="Manual">
+
+	<Window.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceDictionary
+					Source="pack://application:,,,/MSIP.WPF;component/Windows/Resources/WindowResourceDictionary.xaml" />
+				<ResourceDictionary
+					Source="pack://application:,,,/MSIP.WPF;component/Resources/Controls/ButtonResourceDictionary.xaml" />
+				<ResourceDictionary
+					Source="pack://application:,,,/MSIP.WPF;component/Resources/Controls/App/AppResourceDirectory.xaml" />
+			</ResourceDictionary.MergedDictionaries>
+		</ResourceDictionary>
+	</Window.Resources>
+
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+		</Grid.RowDefinitions>
+
+		<Grid x:Name="HeaderContainer"
+			  Grid.Row="0"
+			  Height="48">
+
+			<Grid Margin="{StaticResource WindowTitleMargin}">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="Auto" />
+					<ColumnDefinition Width="*" />
+					<ColumnDefinition Width="Auto" />
+				</Grid.ColumnDefinitions>
+
+				<TextBlock x:Name="HeaderTextBlock"
+						   Text="{Binding HeaderText}"
+						   TextWrapping="NoWrap"
+						   Style="{StaticResource Header2TexBlocktStyle}"
+						   Foreground="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}, Path=Foreground}"
+						   VerticalAlignment="Center"
+						   Margin="0,0,5,0"
+						   Grid.Column="1" />
+			</Grid>
+		</Grid>
+
+		<Grid Grid.Row="1"
+			  Background="{DynamicResource Window.Background}">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="*" />
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="Auto" />
+			</Grid.RowDefinitions>
+
+			<ContentControl x:Name="ContentContainer"
+							Grid.Row="0"
+							Content="{Binding ContentViewModel}"
+							Focusable="False">
+				<ContentControl.Resources>
+					<DataTemplate DataType="{x:Type viewModels1:LoadingDotsViewModel}">
+						<views:SpinningDots Width="70" Foreground="{DynamicResource AzIPThemeColor}" />
+					</DataTemplate>
+					<DataTemplate DataType="{x:Type viewModels2:TreeViewViewModel}">
+						<views:TreeViewView Margin="0,20,0,0" />
+					</DataTemplate>
+				</ContentControl.Resources>
+			</ContentControl>
+		</Grid>
+	</Grid>
+
+</windows1:BaseWindow>

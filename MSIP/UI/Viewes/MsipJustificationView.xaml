@@ -1,0 +1,21 @@
+﻿<UserControl x:Class="Microsoft.InformationProtection.App.UI.Viewes.MsipJustificationView"
+			 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:views="clr-namespace:Microsoft.InformationProtection.WPF.Windows.Views;assembly=MSIP.WPF"
+			 xmlns:viewModels1="clr-namespace:Microsoft.InformationProtection.App.UI.ViewModels"
+			 xmlns:views1="clr-namespace:Microsoft.InformationProtection.WPF.Windows.Views;assembly=MSIP.WPF"
+			 mc:Ignorable="d"
+			 d:DataContext="{d:DesignInstance Type=viewModels1:MsipJustificationViewModel}"
+			 d:DesignHeight="300" d:DesignWidth="300">
+
+	<UserControl.Resources>
+		<ResourceDictionary
+			Source="pack://application:,,,/MSIP.WPF;component/Windows/Resources/WindowResourceDictionary.xaml" />
+	</UserControl.Resources>
+
+	<StackPanel>
+		<views1:JustificationView />
+	</StackPanel>
+</UserControl>

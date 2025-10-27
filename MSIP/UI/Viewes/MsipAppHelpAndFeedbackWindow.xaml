@@ -1,0 +1,33 @@
+﻿<windows1:BaseWindow x:Class="Microsoft.InformationProtection.App.UI.Viewes.MsipAppHelpAndFeedbackWindow"
+					 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+					 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+					 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+					 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+					 xmlns:views="clr-namespace:Microsoft.InformationProtection.WPF.Windows.Views;assembly=MSIP.WPF"
+					 xmlns:ui="clr-namespace:Microsoft.InformationProtection.UI;assembly=MSIP.UI"
+					 xmlns:windows="clr-namespace:Microsoft.InformationProtection.WPF.Windows;assembly=MSIP.WPF"
+					 xmlns:windows1="clr-namespace:Microsoft.InformationProtection.WPF.Windows;assembly=MSIP.WPF"
+					 xmlns:views1="clr-namespace:Microsoft.InformationProtection.WPF.Windows.Views;assembly=MSIP.WPF"
+					 mc:Ignorable="d"
+					 x:ClassModifier="internal"
+					 Loaded="HelpAndFeedbackWindow_OnLoaded"
+					 Style="{DynamicResource AppWindowStyle}"
+					 Title="{x:Static ui:Strings.ProductName}"
+					 ShowInTaskbar="False"
+					 ResizeMode="CanMinimize"
+					 SizeToContent="WidthAndHeight"
+					 MaxWidth="520">
+	<Window.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceDictionary
+					Source="pack://application:,,,/MSIP.WPF;component/Resources/Controls/App/AppResourceDirectory.xaml" />
+				<ResourceDictionary
+					Source="pack://application:,,,/MSIP.WPF;component/Windows/Resources/WindowResourceDictionary.xaml" />
+			</ResourceDictionary.MergedDictionaries>
+		</ResourceDictionary>
+	</Window.Resources>
+	<Grid HorizontalAlignment="Stretch">
+		<views1:HelpAndFeedbackView x:Name="HelpAndFeedbackView" />
+	</Grid>
+</windows1:BaseWindow>

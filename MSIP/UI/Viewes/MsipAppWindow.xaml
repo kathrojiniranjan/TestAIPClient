@@ -1,0 +1,266 @@
+﻿<windows1:BaseWindow x:Class="Microsoft.InformationProtection.App.UI.Viewes.MsipAppWindow"
+					 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+					 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+					 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+					 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+					 xmlns:ui1="clr-namespace:Microsoft.InformationProtection.UI;assembly=MSIP.UI"
+					 xmlns:views1="clr-namespace:Microsoft.InformationProtection.WPF.Windows.Views;assembly=MSIP.WPF"
+					 xmlns:viewModels1="clr-namespace:Microsoft.InformationProtection.UI.Windows.ViewModels;assembly=MSIP.UI"
+					 xmlns:viewModels2="clr-namespace:Microsoft.InformationProtection.App.UI.ViewModels"
+					 xmlns:viewes="clr-namespace:Microsoft.InformationProtection.App.UI.Viewes"
+					 xmlns:lib="clr-namespace:Microsoft.InformationProtection.UI.Lib;assembly=MSIP.UI"
+					 xmlns:windows="clr-namespace:Microsoft.InformationProtection.WPF.Windows;assembly=MSIP.WPF"
+					 xmlns:windows1="clr-namespace:Microsoft.InformationProtection.WPF.Windows;assembly=MSIP.WPF"
+					 xmlns:attachedProperties="clr-namespace:Microsoft.InformationProtection.WPF.Lib.AttachedProperties;assembly=MSIP.WPF"
+					 xmlns:accessibility="clr-namespace:Microsoft.InformationProtection.WPF.Lib.Accessibility;assembly=MSIP.WPF"
+					 xmlns:views="clr-namespace:Microsoft.InformationProtection.WPF.Windows.Views;assembly=MSIP.WPF"
+					 mc:Ignorable="d"
+					 d:DataContext="{d:DesignInstance Type=viewModels2:MsipAppViewModel}"
+					 x:ClassModifier="internal"
+					 Loaded="MsipAppWindow_OnLoaded"
+					 ContentRendered="ClassifyAndProtectWindow_OnContentRendered"
+					 Style="{DynamicResource AppWindowStyle}"
+					 ContentBackground="{Binding RelativeSource={RelativeSource Self}, Path=Background}"
+					 WindowStartupLocation="CenterScreen"
+					 ShowInTaskbar="True"
+					 ResizeMode="CanResize"
+					 MinWidth="750"
+					 MinHeight="690"
+					 Width="920"
+					 Height="690"
+					 SizeToContent="Manual">
+
+	<Window.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceDictionary
+					Source="pack://application:,,,/MSIP.WPF;component/Windows/Resources/WindowResourceDictionary.xaml" />
+				<ResourceDictionary
+					Source="pack://application:,,,/MSIP.WPF;component/Resources/Controls/ButtonResourceDictionary.xaml" />
+				<ResourceDictionary
+					Source="pack://application:,,,/MSIP.WPF;component/Resources/Controls/App/AppResourceDirectory.xaml" />
+				<ResourceDictionary>
+
+					<Style x:Key="MsipAppCommandButtonStyle" TargetType="Button" BasedOn="{StaticResource CommandButton}">
+						<Setter Property="Padding" Value="10,0,10,0" />
+                        <Setter Property="FontSize" Value="{Binding Source={x:Static SystemFonts.MessageFontSize}, Converter={StaticResource HeadingFontSizeConverter}, ConverterParameter=1.15}" />
+                    </Style>
+
+					<Style x:Key="HelpAndFeedbackButtonStyle" TargetType="Button" BasedOn="{StaticResource MsipAppCommandButtonStyle}">
+						<Setter Property="Template">
+							<Setter.Value>
+								<ControlTemplate TargetType="{x:Type Button}">
+									<Border x:Name="HelpAndFeedbackButtonPanel"
+											Background="{TemplateBinding Background}"
+											Padding="{TemplateBinding Padding}">
+										<StackPanel Orientation="Horizontal">
+											<TextBlock attachedProperties:TextBlockAttachedProperties.Icon="{x:Static lib:IconType.HelpAndFeedback}"
+													   FontSize="{Binding Source={x:Static SystemFonts.MessageFontSize}, Converter={StaticResource HeadingFontSizeConverter}, ConverterParameter=1.5}"
+													   Foreground="{TemplateBinding Foreground}"
+													   HorizontalAlignment="Center"
+													   VerticalAlignment="Center" />
+
+											<ContentPresenter VerticalAlignment="Center" Margin="5,0,0,0" RecognizesAccessKey="True" />
+										</StackPanel>
+									</Border>
+								</ControlTemplate>
+							</Setter.Value>
+						</Setter>
+					</Style>
+
+					<Style x:Key="PermissionsButtonStyle" TargetType="Button" BasedOn="{StaticResource MsipAppCommandButtonStyle}">
+						<Setter Property="Template">
+							<Setter.Value>
+								<ControlTemplate TargetType="{x:Type Button}">
+									<Border x:Name="HelpAndFeedbackButtonPanel"
+											Background="{TemplateBinding Background}"
+											Padding="{TemplateBinding Padding}">
+										<StackPanel Orientation="Horizontal">
+											<TextBlock attachedProperties:TextBlockAttachedProperties.Icon="57691"
+													   FontSize="{Binding Source={x:Static SystemFonts.MessageFontSize}, Converter={StaticResource HeadingFontSizeConverter}, ConverterParameter=1.5}"
+													   Foreground="{TemplateBinding Foreground}"
+													   HorizontalAlignment="Center"
+													   VerticalAlignment="Center" />
+											<ContentPresenter VerticalAlignment="Center" Margin="5,0,0,0" RecognizesAccessKey="True" />
+										</StackPanel>
+									</Border>
+								</ControlTemplate>
+							</Setter.Value>
+						</Setter>
+					</Style>
+
+					<Style x:Key="FileProtectionIcon" TargetType="Path">
+						<Setter Property="Stretch" Value="Uniform" />
+						<Setter Property="Width" Value="20" />
+						<Setter Property="Height" Value="20" />
+						<Setter Property="Data"
+								Value="M17.0019531,9.00390625 L17.0019531,19.0039062 L2.99804688,19.0039062 L2.99804688,9.00390625 L6.00585938,9.00390625 L6.00585938,5 C6.00585938,4.45312227 6.11165259,3.93554932 6.32324219,3.44726562 C6.53483179,2.95898193 6.82128726,2.53418149 7.18261719,2.17285156 C7.54394712,1.81152163 7.96711997,1.52506616 8.45214844,1.31347656 C8.9371769,1.10188696 9.45312227,0.99609375 10,0.99609375 C10.5468777,0.99609375 11.0644507,1.10188696 11.5527344,1.31347656 C12.0410181,1.52506616 12.4658185,1.81152163 12.8271484,2.17285156 C13.1884784,2.53418149 13.4749338,2.95898193 13.6865234,3.44726562 C13.898113,3.93554932 14.0039062,4.45312227 14.0039062,5 L14.0039062,9.00390625 L17.0019531,9.00390625 Z M7.00195312,9.00390625 L13.0078125,9.00390625 L13.0078125,5 C13.0078125,4.5898417 12.9280607,4.20247578 12.7685547,3.83789063 C12.6090487,3.47330547 12.3925795,3.15429824 12.1191406,2.88085938 C11.8457018,2.60742051 11.5266945,2.39257891 11.1621094,2.23632812 C10.7975242,2.08007734 10.4101583,2.00195312 10,2.00195312 C9.5898417,2.00195312 9.20247578,2.08007734 8.83789062,2.23632812 C8.47330547,2.39257891 8.15429824,2.60742051 7.88085938,2.88085938 C7.60742051,3.15429824 7.39257891,3.47330547 7.23632812,3.83789063 C7.08007734,4.20247578 7.00195312,4.5898417 7.00195312,5 L7.00195312,9.00390625 Z M15.9960938,10 L4.00390625,10 L4.00390625,17.9980469 L15.9960938,17.9980469 L15.9960938,10 Z" />
+					</Style>
+
+                    <!--<Style x:Key="LargeLabelSize" TargetType="{x:Type Label}" BasedOn="{StaticResource ThemedLabelStyle}">
+                        <Setter Property="FontSize" Value="{Binding Source={x:Static SystemFonts.MessageFontSize}, Converter={StaticResource HeadingFontSizeConverter}, ConverterParameter=1.2}" />
+                    </Style>-->
+                </ResourceDictionary>
+			</ResourceDictionary.MergedDictionaries>
+		</ResourceDictionary>
+	</Window.Resources>
+    <Window.FontSize>
+        <Binding Source="{x:Static SystemFonts.MessageFontSize}" Converter="{StaticResource HeadingFontSizeConverter}" ConverterParameter="1.15" />
+    </Window.FontSize>
+    <Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+		</Grid.RowDefinitions>
+
+		<Grid x:Name="HeaderContainer"
+			  Grid.Row="0"
+			  Height="48">
+
+			<Grid Margin="{StaticResource WindowTitleMargin}">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="Auto" />
+					<ColumnDefinition Width="*" />
+					<ColumnDefinition Width="Auto" />
+				</Grid.ColumnDefinitions>
+
+				<accessibility:CustomAutomationGrid x:Name="FileProtectionIcon"
+													Margin="0,0,10,0"
+													Grid.Column="0"
+													VerticalAlignment="Center"
+													Visibility="{Binding Path=FileWillBeProtected, Converter={StaticResource BoolToVisibility}}">
+					<Path
+						Style="{StaticResource FileProtectionIcon}"
+						Fill="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}, Path=Foreground}" />
+				</accessibility:CustomAutomationGrid>
+
+				<TextBlock x:Name="HeaderTextBlock"
+						   Text="{Binding HeaderText}"
+						   TextWrapping="NoWrap"
+						   Style="{StaticResource Header2TexBlocktStyle}"
+						   Foreground="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}, Path=Foreground}"
+						   VerticalAlignment="Center"
+						   Margin="0,0,5,0"
+						   Grid.Column="1" />
+
+				<StackPanel Orientation="Horizontal"
+							VerticalAlignment="Stretch"
+							Grid.Column="2">
+
+					<Button x:Name="PermissionButton"
+							Command="{Binding PermissionCommand}"
+							Style="{StaticResource PermissionsButtonStyle}"
+							Content="{x:Static ui1:Strings.ViewPermissionButton}"
+							AutomationProperties.Name="{x:Static ui1:Strings.ViewPermissionButton}" />
+
+					<Button x:Name="HelpAndFeedbackButton"
+							Command="{Binding HelpAndFeedbackCommand}"
+							Style="{StaticResource HelpAndFeedbackButtonStyle}"
+							Content="{x:Static ui1:Strings.HelpAndFeedbackLabel}"
+							AutomationProperties.Name="{x:Static ui1:Strings.HelpAndFeedbackLabel}" />
+
+				</StackPanel>
+			</Grid>
+		</Grid>
+
+		<Grid Grid.Row="1"
+			  Background="{DynamicResource Window.Background}">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="*" />
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="Auto" />
+			</Grid.RowDefinitions>
+
+			<ContentControl x:Name="ContentContainer"
+							Grid.Row="0"
+							Content="{Binding ContentViewModel}"
+							Focusable="False">
+				<ContentControl.Resources>
+					<DataTemplate DataType="{x:Type viewModels2:ClassifyAndProtectViewModel}">
+						<viewes:ClassifyAndProtectView />
+					</DataTemplate>
+					<DataTemplate DataType="{x:Type viewModels2:MsipJustificationViewModel}">
+						<Grid Margin="{StaticResource WindowContentMargin}">
+							<viewes:MsipJustificationView Margin="0,20,0,0" />
+						</Grid>
+					</DataTemplate>
+                    <DataTemplate DataType="{x:Type viewModels2:MsipDlpNotSupportedViewModel}">
+                        <Grid Margin="{StaticResource WindowContentMargin}">
+                            <viewes:MsipDlpNotsupportedView Margin="0,20,0,0" />
+                        </Grid>
+                    </DataTemplate>
+                    <DataTemplate DataType="{x:Type viewModels1:LoadingDotsViewModel}">
+						<views:SpinningDots Width="70" Foreground="{DynamicResource AzIPThemeColor}" />
+					</DataTemplate>
+					<DataTemplate DataType="{x:Type viewModels2:ProgressViewModel}">
+						<Grid Margin="{StaticResource WindowContentMargin}">
+							<viewes:ProgressView Margin="0,20,0,0" />
+						</Grid>
+					</DataTemplate>
+					<DataTemplate DataType="{x:Type viewModels2:SummaryViewModel}">
+						<Grid Margin="{StaticResource WindowContentMargin}">
+							<viewes:SummaryView Margin="0,20,0,0" />
+						</Grid>
+					</DataTemplate>
+					<DataTemplate DataType="{x:Type viewModels2:ErrorViewModel}">
+						<Grid Margin="{StaticResource WindowContentMargin}">
+							<viewes:ErrorView Margin="0,20,0,0" />
+						</Grid>
+					</DataTemplate>
+				</ContentControl.Resources>
+			</ContentControl>
+
+			<Border x:Name="SeperatorBorder"
+					Grid.Row="1"
+					Margin="0,20,0,0"
+					Style="{StaticResource SeperatorStyle}" />
+
+			<Border x:Name="FooterContainer"
+					Grid.Row="2"
+					Padding="0,6,0,6"
+					Background="{DynamicResource Window.Alternate.Background}">
+				<Grid Margin="{StaticResource WindowContentMargin}"
+					  IsSharedSizeScope="True"
+					  DataContext="{Binding OkCancelViewModel}"
+					  HorizontalAlignment="Right">
+
+					<Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="ButtonsSharedSizeGroup"/>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="ButtonsSharedSizeGroup" />
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="ButtonsSharedSizeGroup" />
+					</Grid.ColumnDefinitions>
+
+                    <!--<TextBlock Grid.Column="0" 
+                               Text="{Binding DisplayMessage, Mode=OneWay}"
+							   Visibility="{Binding ShowMessage, Converter={StaticResource BoolToVisibility}}"
+                               Style="{StaticResource TextBlockErrorMessage}"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                           Margin="0,0,10,0"/>-->
+
+                    <Button x:Name="OkButton"
+							Grid.Column="1"
+							Content="{Binding OkButtonText, Mode=OneWay}"
+							Visibility="{Binding OkButtonVisible, Converter={StaticResource BoolToVisibility}}"
+							Command="{Binding OkCommand, Mode=OneWay}"
+							IsDefault="{Binding ElementName=OkButton, Path=IsEnabled}"
+							Style="{StaticResource PositiveActionButtonStyle}"
+							FontSize="{Binding Source={x:Static SystemFonts.MessageFontSize}, Converter={StaticResource HeadingFontSizeConverter}, ConverterParameter=1.2}"
+							AutomationProperties.Name="{Binding OkButtonText}" />
+
+					<Button x:Name="CancelButton"
+							Grid.Column="2"
+							IsDefault="{Binding ElementName=OkButton, Path=IsVisible, Converter={StaticResource BoolReverse}}"
+							Margin="10,0,0,0"
+							Content="{Binding CancelButtonText, Mode=OneWay}"
+							Command="{Binding CancelCommand, Mode=OneWay}"
+							Visibility="{Binding CancelButtonVisible, Converter={StaticResource BoolToVisibility}}"
+							Style="{StaticResource DialogActionButtonStyle}"
+							FontSize="{Binding Source={x:Static SystemFonts.MessageFontSize}, Converter={StaticResource HeadingFontSizeConverter}, ConverterParameter=1.2}"
+							AutomationProperties.Name="{Binding CancelButtonText}" />
+				</Grid>
+			</Border>
+		</Grid>
+	</Grid>
+
+</windows1:BaseWindow>
